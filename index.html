@@ -205,11 +205,13 @@ h1{
 .volrow output{font-family:var(--mono);color:var(--text);min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
 
 /* tabs */
-.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px}
 .tab{
-  flex:1 1 0;min-width:0;cursor:pointer;background:none;border:none;border-radius:8px;padding:9px 10px;
+  flex:1 1 auto;min-width:max-content;white-space:nowrap;cursor:pointer;
+  background:none;border:none;border-radius:8px;padding:9px 15px;
   font-family:var(--display);font-size:15px;color:var(--muted);transition:background .15s,color .15s;
 }
+@media (max-width:420px){.tab{font-size:13.5px;padding:8px 11px}}
 .tab:hover{color:var(--text)}
 .tab[aria-pressed="true"]{background:var(--surface-2);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-dk)}
 #view-timer:not([hidden]),#view-ascension:not([hidden]){display:flex;flex-direction:column;gap:20px}
@@ -291,44 +293,6 @@ details.sub > pre.code{border:none;border-top:1px solid var(--line);border-radiu
 .abody li::marker{color:var(--accent-dk)}
 #view-garden:not([hidden]){display:flex;flex-direction:column;gap:14px}
 #view-tools:not([hidden]){display:flex;flex-direction:column;gap:20px}
-#view-saves:not([hidden]){display:flex;flex-direction:column;gap:20px}
-#view-board:not([hidden]){display:flex;flex-direction:column;gap:20px}
-.lbh{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:16px;color:var(--accent)}
-.lbform{display:flex;gap:8px;flex-wrap:wrap}
-.lbform .lbname{flex:2 1 150px}
-.lbform .lbscore{flex:1 1 130px}
-.lbform .btn{flex:none}
-.lbrows{display:flex;flex-direction:column;gap:6px}
-.lbrow{display:flex;align-items:center;gap:12px;padding:9px 13px;border-radius:10px;
-  background:var(--sunk);border:1px solid var(--line2)}
-.lbrow.me{border-color:var(--accent);background:var(--surfaceHot)}
-.lbrank{font-family:var(--mono);font-size:12px;color:var(--faint);min-width:2.4ch;text-align:right}
-.lbrow.top .lbrank{color:var(--accent);font-size:14px;font-weight:600}
-.lbwho{font-family:var(--display);font-size:14.5px;color:var(--text);flex:1 1 auto;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lbrow.me .lbwho{color:var(--accent)}
-.lbnum{font-family:var(--mono);font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
-.lbwhen{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
-@media (max-width:430px){.lbwhen{display:none}}
-#view-saves .panel{gap:14px}
-.savebox{
-  width:100%;font-family:var(--mono);font-size:12px;line-height:1.45;color:var(--text);
-  background:var(--sunk2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;
-  word-break:break-all;
-}
-.savebox::placeholder{color:var(--faint)}
-.slots{display:flex;flex-direction:column;gap:8px}
-.slot{
-  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
-  background:var(--sunk);border:1px solid var(--line);border-radius:11px;padding:10px 13px;
-}
-.slotname{font-family:var(--display);font-size:14.5px;color:var(--accent);flex:0 1 auto;min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.slotmeta{font-family:var(--mono);font-size:11px;color:var(--faint);white-space:nowrap}
-.slotbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.slotbtns .btn{padding:5px 10px;font-size:12px}
-.btn.danger{background:none;border:1px solid var(--line);color:var(--hot);box-shadow:none}
-.btn.danger:hover{border-color:var(--hot)}
 #view-tools .panel{gap:13px}
 #view-tools .dl{gap:7px}
 .seeds{display:flex;flex-direction:column;gap:7px}
@@ -457,8 +421,6 @@ footer b{color:var(--text);font-weight:600}
     <button class="tab" data-view="ach" aria-pressed="false">Achievements</button>
     <button class="tab" data-view="garden" aria-pressed="false">Garden</button>
     <button class="tab" data-view="tools" aria-pressed="false">Tools</button>
-    <button class="tab" data-view="saves" aria-pressed="false">Saves</button>
-    <button class="tab" data-view="board" aria-pressed="false">Leaderboard</button>
   </nav>
 
   <section id="view-timer">
@@ -822,62 +784,6 @@ Capture(prompt){
         <li>Export a backup save before importing an edited one.</li>
         <li>An edited save can get flagged, which locks you out of achievements for that save.</li>
       </ul>
-
-    </div>
-  </section>
-  <section id="view-saves" hidden>
-    <div class="panel">
-
-      <div class="field">
-        <label for="saveName">Slot name</label>
-        <input class="srch" id="saveName" type="text" maxlength="48" placeholder="before ascension 6" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="saveBox">Exported save <span class="hint">&mdash; in game: Options &rarr; Export save</span></label>
-        <textarea id="saveBox" class="savebox" rows="4" spellcheck="false" placeholder="paste the save string here"></textarea>
-      </div>
-
-      <div class="row">
-        <button class="btn" id="saveAdd">Save slot</button>
-        <button class="btn sec" id="savePasteClear">Clear box</button>
-        <span class="dlnote" id="saveMsg"></span>
-      </div>
-
-      <div class="slots" id="slots"></div>
-      <div class="none" id="slotsNone">No saves yet.</div>
-
-      <ul class="facts">
-        <li>Stored in this browser only &mdash; clearing site data wipes it.</li>
-        <li>Download anything you actually care about.</li>
-      </ul>
-
-    </div>
-  </section>
-  <section id="view-board" hidden>
-    <div class="panel">
-
-      <div id="lbSetup" hidden>
-        <h4 class="lbh">Leaderboard not connected</h4>
-        <p class="snote">This copy has no backend configured, so scores have nowhere to go. Open the HTML and fill in the two lines marked <b>LEADERBOARD CONFIG</b> near the top of the script.</p>
-      </div>
-
-      <div id="lbMain" hidden>
-        <div class="lbform">
-          <input class="srch lbname" id="lbName" type="text" maxlength="24" placeholder="your name" autocomplete="off">
-          <input class="srch lbscore" id="lbScore" type="number" min="0" step="1" placeholder="golden cookie clicks" inputmode="numeric">
-          <button class="btn" id="lbSend">Submit</button>
-        </div>
-        <div class="dlnote" id="lbMsg">From the game: Stats &rarr; Golden cookie clicks.</div>
-
-        <div class="lbrows" id="lbRows"></div>
-        <div class="none" id="lbNone" hidden>Nobody on the board yet. Go first.</div>
-
-        <div class="row">
-          <button class="btn sec" id="lbRefresh">Refresh</button>
-          <span class="slotmeta" id="lbStamp"></span>
-        </div>
-      </div>
 
     </div>
   </section>
@@ -1683,261 +1589,6 @@ Capture(prompt){
   render("");
 })();
 
-/* ---------------- save slots (this browser only) ---------------- */
-(function(){
-  "use strict";
-  var KEY = "gcSaveSlots";
-  var box = document.getElementById("saveBox"),
-      nameIn = document.getElementById("saveName"),
-      list = document.getElementById("slots"),
-      none = document.getElementById("slotsNone"),
-      msg = document.getElementById("saveMsg");
-  if(!box) return;
-
-  function load(){
-    try{ var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; }
-    catch(e){ return []; }
-  }
-  function store(a){
-    try{ localStorage.setItem(KEY, JSON.stringify(a)); return true; }
-    catch(e){ say("Out of browser storage — delete a slot and try again."); return false; }
-  }
-  function say(t, ok){ msg.textContent = t || ""; msg.className = "dlnote" + (ok ? " ok" : ""); }
-
-  function when(ts){
-    var d = new Date(ts);
-    return d.toLocaleDateString(undefined,{day:"numeric",month:"short"}) + " " +
-           d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
-  }
-  function size(n){ return n < 1024 ? n + " B" : (n/1024).toFixed(1) + " KB"; }
-  function slug(t){
-    return (t || "save").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "save";
-  }
-
-  var capSave = null;
-  try{
-    if(window.claude && typeof claude.use === "function"){
-      claude.use("downloads").then(function(d){ capSave = d; }, function(){});
-    }
-  }catch(e){}
-
-  function download(name, text){
-    var fn = slug(name) + ".txt";
-    if(capSave && typeof capSave.save === "function"){
-      capSave.save({filename:fn, data:text}).then(function(){ say("Saved " + fn, true); },
-        function(){ say("Download declined — use Copy instead."); });
-      return;
-    }
-    try{
-      var url = URL.createObjectURL(new Blob([text], {type:"text/plain"}));
-      var a = document.createElement("a");
-      a.href = url; a.download = fn;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-      say("Saved " + fn, true);
-    }catch(e){ say("Downloads blocked here — use Copy instead."); }
-  }
-
-  function copy(text){
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try{ ok = document.execCommand("copy"); }catch(e){}
-      document.body.removeChild(ta);
-      say(ok ? "Copied — paste into Options → Import save." : "Could not copy.", ok);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
-        say("Copied — paste into Options → Import save.", true);
-      }, fallback);
-    } else fallback();
-  }
-
-  function render(){
-    var a = load();
-    list.textContent = "";
-    none.hidden = a.length > 0;
-    a.sort(function(x,y){ return y.ts - x.ts; });
-    for(var i=0;i<a.length;i++){
-      (function(rec){
-        var row = document.createElement("div");
-        row.className = "slot";
-
-        var nm = document.createElement("span");
-        nm.className = "slotname"; nm.textContent = rec.name;
-
-        var me = document.createElement("span");
-        me.className = "slotmeta"; me.textContent = when(rec.ts) + " · " + size(rec.data.length);
-
-        var bts = document.createElement("span");
-        bts.className = "slotbtns";
-
-        function mk(label, cls, fn){
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "btn " + cls; b.textContent = label;
-          b.addEventListener("click", fn);
-          return b;
-        }
-        bts.appendChild(mk("Copy","sec",function(){ copy(rec.data); }));
-        bts.appendChild(mk("Download","sec",function(){ download(rec.name, rec.data); }));
-        bts.appendChild(mk("Load","sec",function(){
-          box.value = rec.data; nameIn.value = rec.name;
-          box.focus(); say("Loaded into the box above.", true);
-        }));
-        bts.appendChild(mk("Delete","danger",function(){
-          var all = load().filter(function(x){ return x.id !== rec.id; });
-          if(store(all)){ render(); say("Deleted " + rec.name); }
-        }));
-
-        row.appendChild(nm); row.appendChild(me); row.appendChild(bts);
-        list.appendChild(row);
-      })(a[i]);
-    }
-  }
-
-  document.getElementById("saveAdd").addEventListener("click", function(){
-    var data = box.value.trim();
-    if(!data){ say("Paste a save first."); return; }
-    if(data.length > 900000){ say("That is too large to store."); return; }
-    var name = (nameIn.value || "").trim() || ("save " + when(Date.now()));
-    var all = load();
-    all.push({id: String(Date.now()) + Math.random().toString(36).slice(2,7), name:name, ts:Date.now(), data:data});
-    if(store(all)){ render(); say("Saved “" + name + "”.", true); nameIn.value = ""; }
-  });
-  document.getElementById("savePasteClear").addEventListener("click", function(){
-    box.value = ""; say("");
-  });
-
-  render();
-})();
-
-/* ---------------- leaderboard ---------------- */
-(function(){
-  "use strict";
-
-  /* ============ LEADERBOARD CONFIG ============
-     Paste your Supabase project URL and publishable key between the quotes.
-     Leave them empty and the tab just explains that it is not connected. */
-  var LB_URL = "https://abcdefgh.supabase.co";
-  var LB_KEY = "your-publishable-key";
-  /* ============================================ */
-
-  var setup = document.getElementById("lbSetup"),
-      main  = document.getElementById("lbMain"),
-      rows  = document.getElementById("lbRows"),
-      none  = document.getElementById("lbNone"),
-      msg   = document.getElementById("lbMsg"),
-      stamp = document.getElementById("lbStamp"),
-      nameI = document.getElementById("lbName"),
-      scoreI= document.getElementById("lbScore"),
-      send  = document.getElementById("lbSend");
-  if(!setup) return;
-
-  var ready = !!(LB_URL && LB_KEY);
-  setup.hidden = ready;
-  main.hidden = !ready;
-  if(!ready) return;
-
-  var base = LB_URL.replace(/\/+$/, "") + "/rest/v1/leaderboard";
-  function headers(extra){
-    var h = { "apikey": LB_KEY, "Authorization": "Bearer " + LB_KEY };
-    if(extra) for(var k in extra) if(extra.hasOwnProperty(k)) h[k] = extra[k];
-    return h;
-  }
-  function say(t, ok){ msg.textContent = t; msg.className = "dlnote" + (ok ? " ok" : ""); }
-
-  try{ nameI.value = localStorage.getItem("gcLbName") || ""; }catch(e){}
-
-  function when(ts){
-    var d = new Date(ts), now = Date.now(), diff = (now - d.getTime())/1000;
-    if(diff < 90) return "just now";
-    if(diff < 3600) return Math.round(diff/60) + "m ago";
-    if(diff < 86400) return Math.round(diff/3600) + "h ago";
-    return Math.round(diff/86400) + "d ago";
-  }
-
-  function paint(list){
-    rows.textContent = "";
-    none.hidden = list.length > 0;
-    var mine = "";
-    try{ mine = (localStorage.getItem("gcLbName") || "").toLowerCase(); }catch(e){}
-
-    for(var i=0;i<list.length;i++){
-      var r = list[i];
-      var row = document.createElement("div");
-      row.className = "lbrow" + (i < 3 ? " top" : "") +
-                      (mine && String(r.player).toLowerCase() === mine ? " me" : "");
-
-      var rank = document.createElement("span");
-      rank.className = "lbrank"; rank.textContent = (i+1) + ".";
-
-      /* names come from other people: text only, never markup */
-      var who = document.createElement("span");
-      who.className = "lbwho"; who.textContent = String(r.player);
-
-      var num = document.createElement("span");
-      num.className = "lbnum"; num.textContent = Number(r.score).toLocaleString();
-
-      var ago = document.createElement("span");
-      ago.className = "lbwhen"; ago.textContent = r.updated_at ? when(r.updated_at) : "";
-
-      row.appendChild(rank); row.appendChild(who); row.appendChild(num); row.appendChild(ago);
-      rows.appendChild(row);
-    }
-    stamp.textContent = "updated " + new Date().toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
-  }
-
-  function load(){
-    var url = base + "?select=player,score,updated_at&order=score.desc&limit=300";
-    return fetch(url, { headers: headers() })
-      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function(data){
-        /* insert-only table, so keep each player's best run */
-        var best = {}, out = [];
-        for(var i=0;i<data.length;i++){
-          var k = String(data[i].player).toLowerCase();
-          if(!best[k] || Number(data[i].score) > Number(best[k].score)) best[k] = data[i];
-        }
-        for(var k2 in best) if(best.hasOwnProperty(k2)) out.push(best[k2]);
-        out.sort(function(a,b){ return Number(b.score) - Number(a.score); });
-        paint(out.slice(0,100));
-      })
-      .catch(function(e){ say("Could not reach the leaderboard (" + e.message + ")."); });
-  }
-
-  send.addEventListener("click", function(){
-    var nm = (nameI.value || "").trim();
-    var sc = parseInt(scoreI.value, 10);
-    if(nm.length < 2){ say("Put a name in first."); return; }
-    if(!isFinite(sc) || sc < 0){ say("Enter your golden cookie clicks."); return; }
-    if(sc > 1e15){ say("That is not a real number of clicks."); return; }
-
-    try{ localStorage.setItem("gcLbName", nm); }catch(e){}
-    send.disabled = true;
-    say("Sending…");
-
-    fetch(base, {
-      method: "POST",
-      headers: headers({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
-      body: JSON.stringify({ player: nm, score: sc })
-    }).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
-      say("On the board.", true);
-      scoreI.value = "";
-      return load();
-    }).catch(function(e){
-      say("Could not submit (" + e.message + ").");
-    }).then(function(){
-      setTimeout(function(){ send.disabled = false; }, 2500);
-    });
-  });
-
-  document.getElementById("lbRefresh").addEventListener("click", load);
-  load();
-})();
-
 /* ---------------- view switching ---------------- */
 (function(){
   "use strict";
@@ -1945,9 +1596,7 @@ Capture(prompt){
                 ascension: document.getElementById("view-ascension"),
                 ach: document.getElementById("view-ach"),
                 garden: document.getElementById("view-garden"),
-                tools: document.getElementById("view-tools"),
-                saves: document.getElementById("view-saves"),
-                board: document.getElementById("view-board") };
+                tools: document.getElementById("view-tools") };
   var tabs = document.querySelectorAll(".tab");
   function show(name){
     if(!views[name]) name = "timer";
